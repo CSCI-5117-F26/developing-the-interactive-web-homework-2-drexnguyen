@@ -14,12 +14,12 @@
 
 <Navbar></Navbar>
 
-{#if data.session}
+{#if !data.session}
 	<div id="sidebar" class="columns">
 		<aside class="menu column is-one-quarter" data-sveltekit-reload>
 			<ul class="menu-list">
 				<li>
-					<a href="/todos">Tasks</a>
+					<a href="/todos">tasks</a>
 					<ul>
 						{#each tasks as task}
 							<li>
@@ -28,7 +28,7 @@
 						{/each}
 					</ul>
 				</li>
-				<li><a href="/done">Done</a></li>
+				<li><a href="/done">done</a></li>
 			</ul>
 		</aside>
 		<div class="column is-three-quarters" id="page-contents">

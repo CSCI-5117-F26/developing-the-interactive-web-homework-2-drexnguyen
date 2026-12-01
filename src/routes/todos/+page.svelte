@@ -3,15 +3,17 @@
 
 	let { data } = $props();
 	let { tasks } = data;
+
 </script>
 
 <div>
 	<h1 class="is-size-2">todos</h1>
-	<form method="POST" action="?create">
+	<form method="POST" action="?/add_task">
 		<label>
 			add todo:
-			<input name="description" autocomplete="on" />
+			<input class="input" name="task" autocomplete="on" />
 		</label>
+        <Button>Submit</Button>
 	</form>
 
 	<ul class="todos">

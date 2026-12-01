@@ -4,7 +4,6 @@
     console.log(task);
 </script>
 
-<p1> kdjfdkksdjf</p1>
-<h1> {task.task}</h1>
+<h1 class="is-size-2"> {task.task}</h1>
 <div> {task.description}</div>
 
