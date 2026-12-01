@@ -1,14 +1,9 @@
 <nav id="nav-container">
-	<div>
-		<a href="/todos">Todos</a>
-	</div>
-	<div>
-		<a href="/done">Done</a>
-	</div>
+	<h1 class="is-size-3">TADA</h1>
 </nav>
 
 <style>
-	#nav-container > div {
-		padding: 1em 2em;
+	#nav-container {
+		padding: 1em 0em;
 	}
 </style>

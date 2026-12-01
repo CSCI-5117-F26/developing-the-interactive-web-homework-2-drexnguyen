@@ -1,12 +1,12 @@
-<!-- <script lang="ts">
+<script lang="ts">
 	let { variant = 'primary', children, ...restProps } = $props();
 </script>
 
-<button class="btn" {variant} {...restProps}>
+<button class="btn button" {variant} {...restProps}>
 	{#if children}
 		{@render children()}
 	{/if}
 </button>
 
 <style>
-</style> -->
+</style>
