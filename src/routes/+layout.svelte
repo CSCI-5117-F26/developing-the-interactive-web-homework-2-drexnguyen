@@ -3,6 +3,8 @@
 	import type { LayoutProps } from './$types';
 	import Navbar from './Navbar.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import '@fortawesome/fontawesome-free/css/all.min.css';
+
 
 	let { data, children }: LayoutProps = $props();
 	let { tasks } = data;
