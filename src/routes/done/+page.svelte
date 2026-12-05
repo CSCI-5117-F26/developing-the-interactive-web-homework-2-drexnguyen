@@ -9,7 +9,7 @@
 <div>
 	<ul class="done">
 		{#each completed as task}
-			<TaskContainer style="text-decoration: line-through" checked href="/todos/{task._id['$oid']}">{task.task}</TaskContainer>
+			<TaskContainer style="text-decoration: line-through" checked=true href="/todos/{task._id['$oid']}">{task.task}</TaskContainer>
 		{/each}
 	</ul>
 </div>

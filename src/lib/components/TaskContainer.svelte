@@ -8,7 +8,7 @@
 		<Checkbox {...restProps}><a class="pl-3" {...restProps}>{@render children()}</a></Checkbox>
 	</div>
 	<div>
-		<i class="fa-solid fa-trash-can" style="color: rgb(54, 54, 54)"></i>
+		<i class="fa-solid fa-trash-can"></i>
 	</div>
 </li>
 
@@ -19,5 +19,14 @@
 	a,
 	a:visited {
 		color: rgb(54, 54, 54);
+	}
+
+	i {
+		cursor: pointer;
+		color: rgb(54, 54, 54);
+	}
+
+	i:hover{
+		color: red;
 	}
 </style>

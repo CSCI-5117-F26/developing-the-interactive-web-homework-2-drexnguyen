@@ -5,6 +5,26 @@
 
 	let { data } = $props();
 	let { tasks } = data;
+
+	async function deleteTask(task) {
+		let result = await fetch(`/todos`, {
+			method: 'DELETE',
+			headers:{'Content-Type': 'application/json'},
+            body:JSON.stringify({task: task}),
+		})
+		if (result.ok) {
+			return {
+				success: true,
+				id: task._id['$oid'],
+			}
+		}
+		else {
+			return {
+				success: false,
+				task: task};
+		}
+	}
+
 </script>
 
 <div>

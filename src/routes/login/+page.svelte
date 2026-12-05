@@ -27,13 +27,6 @@
 			<input bind:value={password} class="input" type="password" placeholder="password" />
 		</div>
 	</div>
-	<!-- <div class="field">
-		<label class="label">Re-enter password:</label>
-		<div class="control">
-			<input class="input" type="password" placeholder="password" />
-		</div>
-	</div> -->
-
 	<div class="control">
 		<Button onclick={signin}>Submit</Button>
 	</div>

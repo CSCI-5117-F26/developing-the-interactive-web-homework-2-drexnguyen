@@ -15,11 +15,21 @@
 			font-weight: 400;
 			font-style: normal;
 		}
+
+		body {
+			margin: 0 12em;
+		}
+
+		@media (width <= 700px) {
+			body {
+				margin: 0 3em;
+			}
+		}
 	</style>
 	%sveltekit.head%
 </head>
 
-<body class="mx-6" id="main" data-sveltekit-preload-data="hover">
+<body id="main" data-sveltekit-preload-data="hover">
 	<div style="display: contents">%sveltekit.body%</div>
 </body>
 
