@@ -7,4 +7,4 @@ export const EJSON = BSON.EJSON;
 export const mongo_client = new MongoClient(MONGO_MONGODB_URI);
 attachDatabasePool(mongo_client);
 
-export const db = mongo_client.db('todos'); 
+export const db = mongo_client.db('todos');

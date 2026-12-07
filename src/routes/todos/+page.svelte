@@ -9,10 +9,20 @@
 
 <div>
 	<h1 class="is-size-2">todos</h1>
-	<ul class="todos">
+	<ul class="todos" style="overflow:hidden; white-space: no-wrap;  text-overflow: ellipsis;">
 		{#each tasks as task}
-			<TaskContainer href="/todos/{task._id['$oid']}"
-				>{task.task}</TaskContainer>
+			<TaskContainer>{task.task}</TaskContainer>
+			<!-- <li
+				class="my-2 p-4 is-flex is-align-items-center has-icons-right"
+				style="white-space: no-wrap; overflow:hidden; text-overflow: ellipsis;"
+			>
+				<div
+					class="is-flex-grow-1 mr-6"
+					style="white-space: no-wrap; overflow:hidden; text-overflow: ellipsis;"
+				
+				</div>
+				
+			</li> -->
 		{/each}
 	</ul>
 	<form method="POST" action="?/add_task">

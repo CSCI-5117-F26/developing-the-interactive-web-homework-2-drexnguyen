@@ -2,11 +2,10 @@
 	let { children } = $props();
 </script>
 
-<nav class="navbar" id="nav-container">
+<nav class="navbar" id="nav-container" style="position:sticky; top:0">
 	<div class="navbar-brand">
-		<h1 class="is-size-3">tada</h1>
+		<a href="/" class="is-size-3 has-text-dark">tada</a>
 	</div>
-	
 	{@render children()}
 </nav>
 
