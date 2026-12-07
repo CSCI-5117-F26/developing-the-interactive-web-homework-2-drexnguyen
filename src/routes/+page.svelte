@@ -1,13 +1,13 @@
 <script>
-	import Button from '#lib/components/Button.svelte';
+
 </script>
 
-<div class="container has-text-centered">
-	<h1 class="is-size-3">Welcome to the TADA app</h1>
-	<p>Except it's just a tad boring. As boring as these todos. Login to get started!</p>
+<div class="container has-text-centered p-6">
+	<h1 class="is-size-3 pt-4">Turn your todos into tadas!</h1>
+	<p class="pb-4">A simple to-do app. That's all there is to it.</p>
 	<div class="buttons p-4">
-		<a href="/signup" class="button">signup</a>
-		<a href="/login" class="button">login</a>
+		<a href="/signup" class="button">Signup</a>
+		<a href="/login" class="button is-primary">Login</a>
 	</div>
 </div>
 
@@ -15,5 +15,8 @@
 	.buttons {
 		display: block;
 		margin: auto;
+	}
+	.container {
+		background-color: white;
 	}
 </style>

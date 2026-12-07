@@ -2,19 +2,20 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import Navbar from './Navbar.svelte';
-	import Button from '#lib/components/Button.svelte';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 	import { authClient } from '#lib/auth.client.ts';
-	import { router } from 'better-auth/api';
+	import { goto } from '$app/navigation';
 
 	let { data, children }: LayoutProps = $props();
-	let { tasks } = data;
 
-	async function signOut() {
+	async function logout() {
 		const res = await authClient.signOut({
 			fetchOptions: {
 				onSuccess: () => {
-					router.push('/login');
+					goto('/account/login');
+				},
+				onError: () => {
+					console.log('ERROR: Failed to log out.');
 				}
 			}
 		});
@@ -25,47 +26,35 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<section class="hero is-info is-fullheight-with-navbar">
-	<div class="hero-head">
-		<Navbar>
-			{#if data.session}
-				<div class="navbar-menu">
-					<div class="navbar-end">
-						<div class="navbar-item">
-							<button onclick={signOut}>Signup</button>
-						</div>
-					</div>
-				</div>
-			{/if}
-		</Navbar>
-	</div>
+<Navbar>
 	{#if data.session}
-		<div id="sidebar" class="columns">
-			<aside class="menu column is-one-quarter" data-sveltekit-reload>
-				<ul class="menu-list">
-					<li>
-						<a href="/todos">tasks</a>
-						<ul>
-							{#each tasks as task}
-								<li>
-									<a href="/todos/{task._id['$oid']}">{task.task}</a>
-								</li>
-							{/each}
-						</ul>
-					</li>
-					<li><a href="/done">done</a></li>
-				</ul>
-			</aside>
-			<div class="column is-three-quarters" id="page-contents">
-				{@render children()}
+		<div class="navbar-menu">
+			<div class="navbar-end">
+				<div class="navbar-item">
+					<button class="button" onclick={signOut}>Signout</button>
+				</div>
 			</div>
 		</div>
-	{:else}
-		<div class="hero-body">
+	{/if}
+</Navbar>
+
+{#if data.session}
+	<div id="sidebar" class="columns">
+		<aside class="menu column is-one-quarter p-0">
+			<ul class="menu-list">
+				<li><a href="/todos">tasks</a></li>
+				<li><a href="/done">done</a></li>
+			</ul>
+		</aside>
+		<div class="column auto px-4 py-0">
 			{@render children()}
 		</div>
-	{/if}
-</section>
+	</div>
+{:else}
+	<div>
+		{@render children()}
+	</div>
+{/if}
 
 <style>
 	#sidebar {
