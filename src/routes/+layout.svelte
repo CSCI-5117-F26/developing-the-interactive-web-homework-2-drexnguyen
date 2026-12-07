@@ -6,13 +6,16 @@
 	import { authClient } from '#lib/auth.client.ts';
 	import { goto } from '$app/navigation';
 
+	select_states = ["is-selected", ""];
+	
 	let { data, children }: LayoutProps = $props();
+	let selected = $state("is-selected");
 
 	async function logout() {
 		const res = await authClient.signOut({
 			fetchOptions: {
 				onSuccess: () => {
-					goto('/account/login');
+					goto('/account/login', {invalidateAll: true});
 				},
 				onError: () => {
 					console.log('ERROR: Failed to log out.');
@@ -31,7 +34,7 @@
 		<div class="navbar-menu">
 			<div class="navbar-end">
 				<div class="navbar-item">
-					<button class="button" onclick={signOut}>Signout</button>
+					<button class="button" onclick={logout}>Logout</button>
 				</div>
 			</div>
 		</div>
@@ -42,8 +45,8 @@
 	<div id="sidebar" class="columns">
 		<aside class="menu column is-one-quarter p-0">
 			<ul class="menu-list">
-				<li><a href="/todos">tasks</a></li>
-				<li><a href="/done">done</a></li>
+				<li><a class={selected} href="/todos">tasks</a></li>
+				<li><a class={selected} onclick=()=>{selected="is-selected";}</a>href="/done">done</a></li>
 			</ul>
 		</aside>
 		<div class="column auto px-4 py-0">

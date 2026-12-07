@@ -11,12 +11,3 @@ export const PATCH: RequestHandler = async ({ request, params }) => {
     })
     return new Response(EJSON.serialize(result));
 };
-
-export const DELETE: RequestHandler = async ({ request, params }) => {
-    console.log("hit");
-    const { id } = params;
-    const { task } = await request.json();
-    const bson_id = EJSON.deserialize({ $oid: id })
-    const result = await db.collection("tasks").deleteOne({ _id: bson_id });
-    return new Response(EJSON.serialize(result));
-};

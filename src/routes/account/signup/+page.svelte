@@ -3,6 +3,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import { goto } from '$app/navigation';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
+	import Input from '#lib/components/Input.svelte';
 
 	const ERROR_CODES = {
 		INVALID_EMAIL: 'Invalid email',
@@ -33,7 +34,7 @@
 				email: email,
 				name: '',
 				password: password,
-				callbackURL: '/home'
+				callbackURL: '/todos'
 			},
 			{
 				onSuccess: () => {
@@ -53,23 +54,22 @@
 	<AccountWarning><button class="delete" onclick={clearMsg}></button>{errorMsg}</AccountWarning>
 {/if}
 
-	<h1 class="is-size-3 has-text-centered">Signup</h1>
-	<p class="pb-4 has-text-centered">Create an account to get started.</p>
-	<div class="field">
-		<label class="label">Enter an email:</label>
-		<div class="control">
-			<input bind:value={email} class="input" type="email" placeholder="email" />
-		</div>
+<h1 class="is-size-3 has-text-centered">Signup</h1>
+<p class="pb-4 has-text-centered">Create an account to get started.</p>
+<div class="field">
+	<div class="control">
+		<Input bind:value={email} class="input" type="email" placeholder="email">Enter an email:</Input>
 	</div>
-	<div class="field">
-		<label class="label">Enter a password:</label>
-		<div class="control">
-			<input bind:value={password} class="input" type="password" placeholder="password" />
-		</div>
+</div>
+<div class="field">
+	<div class="control">
+		<Input bind:value={password} class="input" type="password" placeholder="password"
+			>Enter a password:</Input
+		>
 	</div>
-	<div class="control container is-flex is-justify-content-center is-align-items-center">
-		<Button disabled={!isFormValid} class="button is-primary" onclick={signUp}>Submit</Button>
-	</div>
+</div>
+<div class="control container is-flex is-justify-content-center is-align-items-center pt-4">
+	<Button disabled={!isFormValid} class="button is-primary" onclick={signUp}>Create account</Button>
+</div>
 
-	<p class="pt-4 has-text-centered">Already have an account? <a href="./login">Login here</a></p>
-
+<p class="pt-4 has-text-centered">Already have an account? <a href="./login">Login here</a></p>

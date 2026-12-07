@@ -2,6 +2,7 @@
 	import { authClient } from '#lib/auth.client.ts';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import Input from '#lib/components/Input.svelte';
 	import { goto } from '$app/navigation';
 
 	let email = $state('');
@@ -29,12 +30,12 @@
 			{
 				email: email,
 				password: password,
-				callbackURL: '/home',
+				callbackURL: '/todos',
 				rememberMe: rememberMe
 			},
 			{
 				onSuccess: () => {
-					goto('/home');
+					goto('/todos');
 				},
 				onError: (ctx) => {
 					invalid = true;
@@ -53,18 +54,16 @@
 <h1 class="is-size-3 has-text-centered">Login</h1>
 <p class="pb-4 has-text-centered">Get back to your todos.</p>
 <div class="field">
-	<label class="label">Enter your email:</label>
 	<div class="control">
-		<input bind:value={email} class="input" type="email" placeholder="email" />
+		<Input bind:value={email} class="input" type="email" placeholder="email" >Enter your email:</Input>
 	</div>
 </div>
 <div class="field">
-	<label class="label">Enter your password:</label>
 	<div class="control">
-		<input bind:value={password} class="input" type="password" placeholder="password" />
+		<Input bind:value={password} class="input" type="password" placeholder="password">Enter your password:</Input>
 	</div>
 </div>
-<div class="control container is-flex is-justify-content-center is-align-items-center">
+<div class="control container is-flex is-justify-content-center is-align-items-center pt-4">
 	<Button disabled={!isFormValid} class="button is-primary" onclick={login}>Login</Button>
 </div>
 <p class="pt-4 has-text-centered">Don't have an account? <a href="./signup">Signup here</a></p>

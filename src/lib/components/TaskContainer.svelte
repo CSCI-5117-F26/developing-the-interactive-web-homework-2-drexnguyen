@@ -27,6 +27,6 @@
 	}
 
 	i:hover{
-		color: red;
+		color: #b1a9a9;
 	}
 </style>
