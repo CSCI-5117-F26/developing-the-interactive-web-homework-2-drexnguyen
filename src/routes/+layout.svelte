@@ -46,7 +46,7 @@
 				<li><a href="/done">done</a></li>
 			</ul>
 		</aside>
-		<div class="column auto px-4 pb-6">
+		<div id="page-contents" class="column auto px-4 pb-4">
 			{@render children()}
 		</div>
 	</div>
@@ -63,5 +63,10 @@
 	}
 	.hero {
 		background-color: inherit;
+	}
+
+	#page-contents {
+		overflow:auto;
+		overflow-wrap: break-word;
 	}
 </style>

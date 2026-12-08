@@ -33,9 +33,9 @@
 </script>
 
 <li class="my-2 p-4 is-flex is-align-items-center has-icons-right">
-	<div class="is-flex-grow-1">
+	<div id="task-content" class="is-flex-grow-1 pr-4">
 		<label class="checkbox is-flex">
-			<input type="checkbox" disabled={isLoading} checked={task.done} onchange={completeTask} /><a
+			<input type="checkbox" disabled={isLoading} checked={task.done} onchange={completeTask} /><a id="task-desc"
 				class="pl-3"
 				href={`/todo/${task._id['$oid']}`}>{task.task}</a
 			>
@@ -50,8 +50,19 @@
 </li>
 
 <style>
+	#task-desc {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		display: inline-block;
+		max-width: 100%;
+	}
+	#task-content {
+		width: 90%; 
+	}
 	li {
 		box-shadow: 0 0.1em rgb(239, 239, 239);
+		max-width: 100%;
 	}
 	a,
 	a:visited {
