@@ -66,7 +66,6 @@
 	}
 
 	#page-contents {
-		overflow:auto;
-		overflow-wrap: break-word;
+		overflow:hidden;
 	}
 </style>

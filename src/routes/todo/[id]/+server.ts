@@ -4,13 +4,29 @@ import { db, EJSON } from '#lib/mongo.server.ts'
 
 export const PATCH: RequestHandler = async ({ request, params }) => {
     const { id } = params
-    const { done } = await request.json();
+    const { action, body } = await request.json();
     const bson_id = EJSON.deserialize({ $oid: id })
-    
-    const result = await db.collection("tasks").updateOne({ _id: bson_id }, {
-        $set: { 'done': done },
-    })
+    let result = null;
 
-    console.log(result);
-    return new Response(EJSON.serialize(result));
+    try {
+        if (action == "editTask") {
+            result = await db.collection("tasks").updateOne({ _id: bson_id }, {
+                $set: { 'task': body.task },
+            });
+        }
+        if (action == "toggleDone") {
+            result = await db.collection("tasks").updateOne({ _id: bson_id }, {
+                $set: { 'done': body.done },
+            });
+        }
+        if (!result) {
+            error(404, 'Not found');
+        }
+
+        return new Response(EJSON.serialize(result));
+    }
+    catch {
+        error(404, 'Not found');
+    }
 };
+

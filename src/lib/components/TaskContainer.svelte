@@ -17,7 +17,7 @@
 				headers: {
 					'Content-Type': 'application/json'
 				},
-				body: JSON.stringify({ done: checked })
+				body: JSON.stringify({ action:"toggleDone", body: { done: checked } })
 			});
 
 			if (res.ok) {
