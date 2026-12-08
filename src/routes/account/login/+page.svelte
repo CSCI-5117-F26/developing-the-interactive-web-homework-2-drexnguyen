@@ -38,7 +38,7 @@
 				},
 				onError: (ctx) => {
 					invalid = true;
-					errorMsg = ERROR_CODES[ctx.error.code] || 'Something went wrong! Please try again later.';
+					errorMsg = ctx.error.code || 'Something went wrong! Please try again later.';
 					return;
 				}
 			}
