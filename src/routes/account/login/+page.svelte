@@ -63,6 +63,6 @@
 	</div>
 </div>
 <div class="control container is-flex is-justify-content-center is-align-items-center pt-4">
-	<Button disabled={!isFormValid} class="button is-primary" onclick={login}>Login</Button>
+	<button disabled={!isFormValid} class="button is-primary" onclick={login}>Login</button>
 </div>
 <p class="pt-4 has-text-centered">Don't have an account? <a href="./signup">Signup here</a></p>
