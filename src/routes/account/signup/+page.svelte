@@ -1,6 +1,5 @@
-<script>
+<script lang="ts">
 	import { authClient } from '#lib/auth.client.ts';
-	import Button from '#lib/components/Button.svelte';
 	import { goto } from '$app/navigation';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 	import Input from '#lib/components/Input.svelte';
@@ -15,8 +14,7 @@
 
 	let email = $state('');
 	let password = $state('');
-	let rePassword = $state('');
-
+	
 	let isFormValid = $derived(email && password);
 	let invalid = $state(false);
 	let errorMsg = $state('');

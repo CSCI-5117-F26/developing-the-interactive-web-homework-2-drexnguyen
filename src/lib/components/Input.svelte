@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	let { children, value = $bindable(''), ...restProps } = $props();
 </script>
 

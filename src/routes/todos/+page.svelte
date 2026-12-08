@@ -1,28 +1,19 @@
-<script>
-	import Button from '#lib/components/Button.svelte';
+<script lang="ts">
 	import Input from '#lib/components/Input.svelte';
 	import TaskContainer from '#lib/components/TaskContainer.svelte';
-
 	let { data } = $props();
-	let { tasks } = data;
+	let { tasks }  = $derived(data);
+
+	async function updateTodos(id: string){
+		tasks = tasks.filter((task) => task._id['$oid'] !== id);
+	}
 </script>
 
 <div>
 	<h1 class="is-size-2">todos</h1>
-	<ul class="todos" style="overflow:hidden; white-space: no-wrap;  text-overflow: ellipsis;">
-		{#each tasks as task}
-			<TaskContainer>{task.task}</TaskContainer>
-			<!-- <li
-				class="my-2 p-4 is-flex is-align-items-center has-icons-right"
-				style="white-space: no-wrap; overflow:hidden; text-overflow: ellipsis;"
-			>
-				<div
-					class="is-flex-grow-1 mr-6"
-					style="white-space: no-wrap; overflow:hidden; text-overflow: ellipsis;"
-				
-				</div>
-				
-			</li> -->
+	<ul class="todos">
+		{#each tasks as task (task._id['$oid'])}
+			<TaskContainer {updateTodos} {task}></TaskContainer>
 		{/each}
 	</ul>
 	<form method="POST" action="?/add_task">

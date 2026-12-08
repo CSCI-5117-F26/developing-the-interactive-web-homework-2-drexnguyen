@@ -10,8 +10,22 @@ export const load: PageServerLoad = async ({ request }) => {
         headers: request.headers,
     })
     const user_id = session?.user.id;
-    const tasks = db.collection("tasks").find({ done: false, user_id: user_id })
-    return { tasks: EJSON.serialize(await tasks.toArray()) }
+
+    try {
+        const tasks = db.collection("tasks").find({ done: false, user_id: user_id }).sort({ _id: -1 })
+
+        if (tasks) {
+            return { tasks: EJSON.serialize(await tasks.toArray()) }
+        }
+        else {
+            error(404, 'Not found');
+        }
+    }
+    catch {
+        error(404, 'Not found');
+    }
+
+
 };
 
 export const actions = {

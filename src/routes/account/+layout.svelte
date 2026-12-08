@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import img from '#lib/assets/tada.png'
 	const { children } = $props();
 </script>
