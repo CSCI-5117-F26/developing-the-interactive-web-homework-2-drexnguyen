@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 	import { authClient } from '#lib/auth.client.ts';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 	import Input from '#lib/components/Input.svelte';
@@ -23,7 +23,7 @@
 		errorMsg = '';
 	}
 
-	async function login(event: any) {
+	async function login(event) {
 		event.preventDefault();
 		const res = await authClient.signIn.email(
 			{

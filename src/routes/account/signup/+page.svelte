@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 	import { authClient } from '#lib/auth.client.ts';
 	import { goto } from '$app/navigation';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
