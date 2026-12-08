@@ -2,7 +2,7 @@
 	import { authClient } from '#lib/auth.client.ts';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 	import Input from '#lib/components/Input.svelte';
-	import { goto } from '$app/navigation';
+	import { goto, invalidateAll, refreshAll } from '$app/navigation';
 
 	let email = $state('');
 	let password = $state('');
@@ -34,7 +34,7 @@
 			},
 			{
 				onSuccess: () => {
-					goto('/todos');
+					goto('/todos', {invalidateAll: true});
 				},
 				onError: (ctx) => {
 					invalid = true;

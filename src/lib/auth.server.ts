@@ -9,7 +9,7 @@ export const auth = betterAuth({
         allowedHosts: [
             "developing-the-interactive-web-home-sigma.vercel.app",
             "www.developing-the-interactive-web-home-sigma.vercel.app",
-            "*.vercel.app"
+            "*.vercel.app",
         ],
         protocol: "https",
         fallback: "https://developing-the-interactive-web-home-sigma.vercel.app"

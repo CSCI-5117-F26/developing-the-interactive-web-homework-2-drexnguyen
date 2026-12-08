@@ -36,7 +36,7 @@
 			},
 			{
 				onSuccess: () => {
-					goto('/todos');
+					goto('/todos', {invalidateAll: true});
 				},
 				onError: async (ctx) => {
 					invalid = true;
